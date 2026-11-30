@@ -22,23 +22,45 @@ Skills propias que utilizo en agentes de IA, como Claude Code, Codex y Antigravi
 
 ## Instalación
 
-| Agente | Carpeta de skills |
-|---|---|
-| Claude Code | `~/.claude/skills` |
-| Codex y otros agentes compatibles | `~/.agents/skills` |
-| Antigravity (`agy`) | `~/.gemini/config/skills` |
+### Con tu agente
+
+Copiar este texto en el agente y cambiar la última línea por las skills que se quieran.
+
+```text
+Instala skills del repositorio https://github.com/MoonTurtlee/turtle-skills en este agente:
+1. Clona el repositorio en ~/turtle-skills, o actualízalo con git pull si ya existe.
+2. Enlaza cada skill pedida en tu carpeta de skills con ln -sfn: ~/.claude/skills en Claude Code, ~/.agents/skills en Codex y ~/.gemini/config/skills en Antigravity.
+3. Lee el README de cada skill y revisa sus requisitos. Pregúntame antes de instalar algo que necesite sudo.
+4. Comprueba que cada skill aparezca entre tus skills disponibles.
+Skills que quiero: todas
+```
+
+### A mano
+
+Clonar el repositorio.
 
 ```bash
 git clone https://github.com/MoonTurtlee/turtle-skills.git ~/turtle-skills
+```
 
-DESTINO=~/.claude/skills   # carpeta del agente, según la tabla
-mkdir -p $DESTINO
+Enlazar todas las skills en la carpeta del agente.
 
-# una skill
-ln -s ~/turtle-skills/skills/NOMBRE $DESTINO/NOMBRE
+**Claude Code**
 
-# todas las skills
-for skill in ~/turtle-skills/skills/*/; do ln -sfn "$skill" $DESTINO/; done
+```bash
+mkdir -p ~/.claude/skills && ln -sfn ~/turtle-skills/skills/* ~/.claude/skills/
+```
+
+**Codex**
+
+```bash
+mkdir -p ~/.agents/skills && ln -sfn ~/turtle-skills/skills/* ~/.agents/skills/
+```
+
+**Antigravity**
+
+```bash
+mkdir -p ~/.gemini/config/skills && ln -sfn ~/turtle-skills/skills/* ~/.gemini/config/skills/
 ```
 
 ## Actualizar
