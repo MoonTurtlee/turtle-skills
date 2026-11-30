@@ -1,8 +1,6 @@
 # turtle-skills
 
-Skills que escribí para agentes de IA, como Claude Code, Codex y Antigravity. Una skill es una carpeta con instrucciones, plantillas y scripts que el agente lee cuando el pedido lo requiere, de modo que aprende a hacer una tarea completa con un resultado parejo.
-
-Las skills están escritas en español.
+Skills propias que utilizo en agentes de IA, como Claude Code, Codex y Antigravity. Una skill es una carpeta con instrucciones, plantillas y scripts que el agente lee cuando el pedido lo requiere, de modo que aprende a hacer una tarea completa con un resultado uniforme.
 
 | Skill | Qué hace |
 |---|---|
@@ -10,7 +8,7 @@ Las skills están escritas en español.
 
 ## story-report
 
-Produce un informe en PDF con LaTeX sobre cualquier tema, como un análisis de datos, un informe técnico, una guía o unos apuntes para estudiar. Cada sección parte de una pregunta, avanza con una figura que se presenta y se lee en el texto, y llega a una respuesta. El agente trabaja de principio a fin sin pedir confirmaciones.
+Produce un informe en PDF con LaTeX sobre cualquier tema, como un análisis de datos, un informe técnico, una guía o unos apuntes para estudiar. Cada sección parte de una pregunta, avanza con una figura que se presenta y se lee en el texto, y llega a una respuesta.
 
 ![Páginas de un informe de ejemplo](skills/story-report/assets/ejemplo/paginas_modelo.png)
 
