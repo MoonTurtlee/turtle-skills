@@ -8,7 +8,7 @@
 [![Codex](https://img.shields.io/badge/Codex-compatible-412991?style=flat-square)](https://openai.com/codex)
 [![Antigravity](https://img.shields.io/badge/Antigravity-compatible-4285f4?style=flat-square)](https://antigravity.google)
 
-[Skills](#skills) • [Instalación](#instalación) • [Actualizar](#actualizar) • [Estructura](#estructura)
+[Skills](#skills) • [Instalación](#instalación) • [Estructura](#estructura)
 
 </div>
 
@@ -76,12 +76,6 @@ mkdir -p ~/.gemini/config/skills && ln -sfn ~/turtle-skills/skills/* ~/.gemini/c
 </table>
 
 </details>
-
-## Actualizar
-
-```bash
-git -C ~/turtle-skills pull
-```
 
 ## Estructura
 
