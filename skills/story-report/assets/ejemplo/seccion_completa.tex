@@ -1,0 +1,46 @@
+% Sección de ejemplo escrita con la skill. Se imita la forma, no el contenido.
+% - Cada figura va en un bloque con una frase que la presenta antes y su lectura después.
+% - La fórmula va con su introducción y su lista «Donde:» en el mismo bloque.
+% - La negrita marca solo el término nuevo.
+\section{Comparar grupos sin engañarse}
+
+\subsection{Por qué una comparación puede engañar}
+
+Comparar dos grupos parece la forma más simple de aprender de los datos. Si en un hospital fallece una fracción mayor de los pacientes que en otro, la conclusión obvia es que atiende peor. Esa conclusión supone que los dos hospitales reciben pacientes parecidos, y ese supuesto suele pasarse por alto.
+
+Supongamos que una ciudad tiene dos hospitales. Al hospital A, que es un centro especializado, le derivan los pacientes más graves, mientras que el hospital B atiende sobre todo casos leves. ¿En cuál de los dos es más probable fallecer?
+
+\begin{bloque}
+La figura \ref{fig:tres_pasos} responde la pregunta de dos formas, en tres pasos que se leen de izquierda a derecha.
+
+\fig{tres_pasos}{0.99}{Los mismos dos hospitales comparados en tres pasos}
+
+El panel 3 compara los totales. En el hospital A fallece el 69 \% de los pacientes y en el B el 21 \%, por lo que A parece el peor. El panel 2 compara pacientes que llegaron igual de graves, y en ese caso la probabilidad de fallecer es menor en A para cualquier nivel de gravedad, por lo que A es el mejor.
+\end{bloque}
+
+¿Por qué las dos respuestas se contradicen? La razón es que los hospitales reciben pacientes distintos. El hospital A recibe sobre todo casos graves (panel 1), y un caso grave tiene más probabilidad de fallecer en cualquier hospital (panel 2). Por eso, al comparar los totales, en realidad se compara un grupo de pacientes graves con uno de pacientes leves.
+
+\subsection{La variable que confunde}
+
+En este ejemplo, la gravedad es una \textbf{variable de confusión}. Se llama así porque cambia de un grupo a otro y además influye en el resultado, por lo que se mezcla con la comparación que se quiere hacer. Cuando su efecto es tan fuerte que invierte la conclusión, como aquí, el fenómeno se conoce como paradoja de Simpson (Simpson, 1951).
+
+\begin{bloque}
+La fórmula del total muestra de dónde viene la mezcla. La proporción de fallecidos de un hospital es un promedio de las proporciones de cada nivel de gravedad, ponderado por cuántos pacientes de cada nivel recibe.
+\[
+p_{\text{total}} = \sum_{g} w_g \, p_g
+\]
+Donde:
+\begin{itemize}
+\item $p_{\text{total}}$ es la proporción de fallecidos del hospital.
+\item $p_g$ es la proporción de fallecidos entre los pacientes de gravedad g.
+\item $w_g$ es la fracción de los pacientes del hospital que llega con gravedad g. Las fracciones suman 1.
+\end{itemize}
+\end{bloque}
+
+El hospital A tiene un $p_g$ menor en cada nivel, pero sus pesos $w_g$ se concentran en los niveles graves, donde $p_g$ es alto para todos. Por eso su total queda por encima del de B, aunque atienda mejor a cada paciente.
+
+\subsection{Cómo se compara bien}
+
+La solución es comparar dentro de grupos parecidos. En el ejemplo, eso significa comparar los hospitales nivel por nivel de gravedad, como en el panel 2, o calcular el total de ambos con los mismos pesos $w_g$. Un modelo de regresión hace lo mismo cuando incluye la gravedad entre sus variables, ya que compara pacientes que son iguales en ella.
+
+Esta solución tiene un límite. Solo se puede corregir una variable de confusión que se midió, y siempre puede quedar otra sin medir. Por eso, antes de aceptar una diferencia entre grupos, conviene preguntarse qué más distingue a esos grupos y si eso también influye en el resultado.

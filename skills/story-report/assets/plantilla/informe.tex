@@ -1,0 +1,126 @@
+% Plantilla de informe narrado (skill story-report).
+% Carta, Times, encabezado y pie con línea, portada con resumen e índice, secciones numeradas
+% que empiezan en página nueva y figuras numeradas.
+% NO cambiar el preámbulo. Solo se editan la portada, el resumen y las macros de términos.
+% Se compila con:  python3 <skill>/scripts/construir.py <esta carpeta>
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmathfont{TeX Gyre Termes Math}
+
+\usepackage[top=1.05in,bottom=1.15in,left=1in,right=1in,headheight=16pt,headsep=18pt,footskip=42pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- párrafos
+% Los párrafos no llevan sangría y se separan con un espacio.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt plus 2pt minus 1pt}
+\linespread{1.04}
+% Ninguna idea se parte entre dos páginas. Si no cabe, pasa entera a la página siguiente.
+\interlinepenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=10000
+\postdisplaypenalty=10000
+\brokenpenalty=10000
+\raggedbottom
+\emergencystretch=2em
+
+% ---------------------------------------------------------------- encabezado y pie
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small @@CODIGO@@}
+\fancyhead[C]{\small @@TITULO-CORTO@@}
+\fancyhead[R]{\small @@ANIO@@}
+\fancyfoot[L]{\sffamily\footnotesize @@PIE-IZQ1@@\\@@PIE-IZQ2@@}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\fancyfoot[R]{\sffamily\footnotesize @@PIE-DER1@@\\@@PIE-DER2@@}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancypagestyle{plain}{}
+
+% ---------------------------------------------------------------- títulos
+\titleformat{\section}{\needspace{12\baselineskip}\normalfont\fontsize{17}{21}\bfseries}{\hspace*{1.2em}\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{4pt}{10pt}
+\titleformat{\subsection}{\needspace{9\baselineskip}\normalfont\fontsize{13}{16}\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titleformat{\subsubsection}{\needspace{7\baselineskip}\normalfont\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+
+% ---------------------------------------------------------------- índice con puntos
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.6em}}
+\renewcommand{\@dotsep}{2}
+\makeatother
+\setcounter{tocdepth}{1}
+
+% ---------------------------------------------------------------- figuras
+\captionsetup{labelsep=colon,font=small,justification=centering,skip=5pt,hypcap=false}
+\captionsetup[figure]{name=Figura}
+\captionsetup[table]{name=Tabla}
+\graphicspath{{fig/}}
+
+% Un bloque es una unidad de lectura que no se parte entre páginas: texto, figura y comentario.
+\newif\ifenbloque
+\newenvironment{bloque}{\par\noindent\begin{minipage}{\linewidth}\enbloquetrue\setlength{\parskip}{9pt plus 2pt}\setlength{\parindent}{0pt}}{\end{minipage}\par}
+% \fig{archivo}{fracción del ancho}{título de la figura}
+% La última línea recupera la separación entre párrafos, que \captionof deja en cero dentro del bloque.
+\newcommand{\fig}[3]{\par\vspace{2pt}{\centering\includegraphics[width=#2\linewidth]{#1}\par}\captionof{figure}{#3}\label{fig:#1}\vspace{7pt}\par
+\AddToHookNext{para/after}{\ifenbloque\setlength{\parskip}{9pt plus 2pt}\fi}}
+
+\setlist[itemize]{leftmargin=1.8em,itemsep=3pt,topsep=2pt,label=-}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=2pt}
+
+\definecolor{celda}{HTML}{EAF2FC}
+\definecolor{celdaerr}{HTML}{FDEBE1}
+
+% Términos en otro idioma, siempre en cursiva y con el mismo nombre. Agregar aquí uno por línea.
+% Ejemplo:  \newcommand{\clus}{\textit{clustering}}
+
+\begin{document}
+
+% ================================================================ portada (todo en la página 1)
+\thispagestyle{fancy}
+\begin{center}
+{\fontsize{26}{32}\selectfont\bfseries @@TITULO@@\par}
+\vspace{14pt}
+{\fontsize{17}{23}\selectfont\itshape {\small<<}\,@@SUBTITULO@@\,{\small>>}\par}
+\vspace{12pt}
+{\large @@LINEA@@\par}
+\vspace{6pt}
+{\small @@FECHA@@\par}
+\vspace{16pt}
+{\small\bfseries Resumen\par}
+\end{center}
+\vspace{-6pt}
+{\small\itshape
+@@RESUMEN@@
+\par}
+
+\vspace{10pt}
+{\fontsize{16}{20}\selectfont\bfseries Índice\par}
+\vspace{2pt}
+{\small\setlength{\parskip}{1pt}\makeatletter\@starttoc{toc}\makeatother}
+
+% construir.py genera este archivo con todas las secciones de secciones/ en orden alfabético,
+% cada una en página nueva.
+\input{secciones_auto}
+
+\end{document}
