@@ -4,7 +4,7 @@ Escribe un informe en PDF con LaTeX sobre cualquier tema, como un análisis de d
 
 ![Páginas de un informe de ejemplo](assets/ejemplo/paginas_modelo.png)
 
-**Formato.** Hoja carta en Times, con encabezado y pie, portada con resumen e índice, secciones numeradas que empiezan en página nueva y figuras y tablas numeradas. Ninguna idea queda partida entre dos páginas, ya que el formato prefiere dejar un espacio en blanco antes que un párrafo suelto.
+**Formato.** Hoja carta en Times, con encabezado y pie, portada con resumen e índice, secciones numeradas que empiezan en página nueva y figuras y tablas numeradas. Ninguna idea queda partida entre dos páginas.
 
 **Gráficos.** Siguen los principios de *Storytelling with Data* (Cole Nussbaumer Knaflic, 2015). Usan gris para el contexto y un solo color para lo importante, rotulan junto a los datos, no tienen cuadrícula salvo cuando hace falta leer valores y no tienen texto cruzado por las curvas. La skill trae una galería de diez figuras modelo con su código.
 
@@ -28,11 +28,15 @@ sudo dnf install texlive-xetex latexmk texlive-babel-spanish texlive-unicode-mat
     liberation-sans-fonts poppler-utils python3-matplotlib python3-numpy
 ```
 
-Para comprobar que esté todo, ejecutar `python3 scripts/construir.py --comprobar` desde esta carpeta.
+Comprobación:
+
+```bash
+python3 scripts/construir.py --comprobar
+```
 
 ## Uso
 
-Escribir `/story-report` seguido del pedido, o simplemente pedir un informe, ya que el agente reconoce cuándo usar la skill.
+Escribir `/story-report` seguido del pedido.
 
 ```text
 /story-report Hazme un informe para el comité con los datos de ventas.csv y las notas de notas.md
