@@ -1,4 +1,16 @@
+<div align="center">
+
 # turtle-skills
+
+*Skills propias para agentes de IA*
+
+[![Claude Code](https://img.shields.io/badge/Claude_Code-compatible-d97757?style=flat-square)](https://claude.com/claude-code)
+[![Codex](https://img.shields.io/badge/Codex-compatible-412991?style=flat-square)](https://openai.com/codex)
+[![Antigravity](https://img.shields.io/badge/Antigravity-compatible-4285f4?style=flat-square)](https://antigravity.google)
+
+[Skills](#skills) • [Instalación](#instalación) • [Actualizar](#actualizar) • [Estructura](#estructura)
+
+</div>
 
 Skills propias que utilizo en agentes de IA, como Claude Code, Codex y Antigravity. Una skill es una carpeta con instrucciones, plantillas y scripts que el agente lee cuando el pedido lo requiere, de modo que aprende a hacer una tarea completa con un resultado uniforme.
 
