@@ -16,52 +16,66 @@ Skills propias que utilizo en agentes de IA, como Claude Code, Codex y Antigravi
 
 ## Skills
 
-| Skill | Qué hace |
-|---|---|
-| [`story-report`](skills/story-report) | Escribe un informe en PDF que se lee como un relato, con gráficos limpios y baja carga cognitiva |
+| Skill | Vista previa |
+|:--|:-:|
+| **[story-report](skills/story-report)**<br><br>Escribe un informe en PDF que se lee como un relato, con gráficos limpios y baja carga cognitiva. | <a href="skills/story-report"><img src="skills/story-report/assets/ejemplo/vista_previa.png" width="420" alt="Páginas de un informe hecho con story-report"></a> |
 
 ## Instalación
 
-### Con tu agente
+<details>
+<summary><kbd> ✨ Prompt de instalación </kbd></summary>
+<br>
 
-Copiar este texto en el agente y cambiar la última línea por las skills que se quieran.
+Pegar en el agente. En `Skill:` va el nombre de la skill, o `todas`.
 
 ```text
-Instala skills del repositorio https://github.com/MoonTurtlee/turtle-skills en este agente:
-1. Clona el repositorio en ~/turtle-skills, o actualízalo con git pull si ya existe.
-2. Enlaza cada skill pedida en tu carpeta de skills con ln -sfn: ~/.claude/skills en Claude Code, ~/.agents/skills en Codex y ~/.gemini/config/skills en Antigravity.
-3. Lee el README de cada skill y revisa sus requisitos. Pregúntame antes de instalar algo que necesite sudo.
-4. Comprueba que cada skill aparezca entre tus skills disponibles.
-Skills que quiero: todas
+Instala desde https://github.com/MoonTurtlee/turtle-skills la skill indicada,
+siguiendo el README del repositorio y el de la skill.
+Skill: todas
 ```
 
-### A mano
+</details>
 
-Clonar el repositorio.
+<details>
+<summary><kbd> 🛠️ Instalación manual </kbd></summary>
+<br>
+
+**1.** Clonar el repositorio.
 
 ```bash
 git clone https://github.com/MoonTurtlee/turtle-skills.git ~/turtle-skills
 ```
 
-Enlazar todas las skills en la carpeta del agente.
+**2.** Enlazar las skills en la carpeta del agente.
 
-**Claude Code**
+<table>
+<tr><td><b>Claude Code</b></td></tr>
+<tr><td>
 
 ```bash
 mkdir -p ~/.claude/skills && ln -sfn ~/turtle-skills/skills/* ~/.claude/skills/
 ```
 
-**Codex**
+</td></tr>
+<tr><td><b>Codex</b></td></tr>
+<tr><td>
 
 ```bash
 mkdir -p ~/.agents/skills && ln -sfn ~/turtle-skills/skills/* ~/.agents/skills/
 ```
 
-**Antigravity**
+</td></tr>
+<tr><td><b>Antigravity</b></td></tr>
+<tr><td>
 
 ```bash
 mkdir -p ~/.gemini/config/skills && ln -sfn ~/turtle-skills/skills/* ~/.gemini/config/skills/
 ```
+
+</td></tr>
+</table>
+
+</details>
 
 ## Actualizar
 
