@@ -12,7 +12,9 @@
 
 </div>
 
-Skills propias que utilizo en agentes de IA, como Claude Code, Codex y Antigravity. Una skill es una carpeta con instrucciones, plantillas y scripts que el agente lee cuando el pedido lo requiere, de modo que aprende a hacer una tarea completa con un resultado uniforme.
+Skills propias que utilizo en agentes de IA, como Claude Code, Codex y Antigravity. 
+
+Una skill es una carpeta con instrucciones, plantillas y scripts que el agente lee cuando el pedido lo requiere, de modo que aprende a hacer una tarea completa con un resultado uniforme.
 
 ## Skills
 
